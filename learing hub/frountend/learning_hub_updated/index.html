@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Learning Hub – Welcome</title>
+    <meta name="description" content="Learning Hub – Your modern e-learning platform for students and teachers."/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+     <link rel="shortcut icon" href="logo/logo.jpeg" type="image/x-icon">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --blue:       #2563EB;
+            --blue-lt:    #EFF6FF;
+            --blue-mid:   #BFDBFE;
+            --ink:        #0C1A2E;
+            --ink-2:      #374151;
+            --ink-3:      #6B7280;
+            --cream:      #FAFAF7;
+            --white:      #FFFFFF;
+            --border:     #E5E7EB;
+            --radius-sm:  10px;
+            --radius-md:  18px;
+            --radius-lg:  28px;
+            --shadow-sm:  0 2px 12px rgba(12,26,46,.07);
+            --shadow-md:  0 8px 32px rgba(12,26,46,.10);
+            --shadow-lg:  0 24px 64px rgba(12,26,46,.13);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════════
+           LOADING SCREEN
+        ══════════════════════════════════ */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(145deg, #0C1A2E 0%, #1a2e4a 50%, #0f2040 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .load-bg-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(37,99,235,.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: dotsDrift 8s linear infinite;
+        }
+        @keyframes dotsDrift {
+            from { background-position: 0 0; }
+            to   { background-position: 40px 40px; }
+        }
+
+        .load-glow {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(ellipse, rgba(37,99,235,.18) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,100% { transform: scale(1); opacity: .7; }
+            50%      { transform: scale(1.15); opacity: 1; }
+        }
+
+        .load-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .load-logo-wrap {
+            position: relative;
+            margin-bottom: 28px;
+            animation: logoEntry .8s cubic-bezier(.22,.9,.36,1) both;
+        }
+        @keyframes logoEntry {
+            from { opacity: 0; transform: scale(.7) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .load-logo-ring {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 2px solid rgba(37,99,235,.3);
+            animation: ringRotate 3s linear infinite;
+        }
+        .load-logo-ring::before {
+            content: '';
+            position: absolute;
+            top: -3px; left: 50%; transform: translateX(-50%);
+            width: 8px; height: 8px;
+            background: var(--blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(37,99,235,.8);
+        }
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .load-logo-icon {
+            width: 88px; height: 88px;
+            background: var(--blue);
+            border-radius: 26px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 12px 40px rgba(37,99,235,.5), 0 0 0 1px rgba(255,255,255,.08);
+        }
+        .load-logo-icon svg { width: 52px; height: 52px; }
+
+        .load-brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 800;
+            font-size: 2.4rem;
+            color: #fff;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            animation: fadeUpDelay .7s .3s ease both;
+        }
+        .load-tagline {
+            font-size: .9rem;
+            font-weight: 400;
+            color: rgba(255,255,255,.48);
+            letter-spacing: .04em;
+            margin-bottom: 48px;
+            animation: fadeUpDelay .7s .45s ease both;
+        }
+        @keyframes fadeUpDelay {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .load-bar-wrap {
+            width: 260px;
+            animation: fadeUpDelay .6s .55s ease both;
+        }
+        .load-bar-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,.1);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .load-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563EB, #60a5fa);
+            border-radius: 99px;
+            transition: width .08s linear;
+            box-shadow: 0 0 10px rgba(96,165,250,.6);
+        }
+        .load-status {
+            font-size: .78rem;
+            font-weight: 500;
+            color: rgba(255,255,255,.4);
+            text-align: center;
+            letter-spacing: .03em;
+            height: 18px;
+            transition: opacity .3s;
+        }
+
+        .load-steps {
+            display: flex;
+            gap: 6px;
+            margin-top: 28px;
+            animation: fadeUpDelay .6s .65s ease both;
+        }
+        .load-step-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.2);
+            transition: background .4s, transform .3s;
+        }
+        .load-step-dot.active {
+            background: var(--blue);
+            transform: scale(1.4);
+            box-shadow: 0 0 6px rgba(37,99,235,.8);
+        }
+        .load-step-dot.done {
+            background: rgba(96,165,250,.5);
+        }
+
+        /* ══════════════════════════════════
+           MAIN SITE
+        ══════════════════════════════════ */
+        #main-site {
+            opacity: 0;
+            transition: opacity .8s ease;
+        }
+        #main-site.visible { opacity: 1; }
+
+        /* ══════════════════════════════════
+           NAV
+        ══════════════════════════════════ */
+        .display { font-family: 'Fraunces', serif; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+        .display-italic { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; color: var(--blue); }
+
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            display: flex; align-items: center; padding: 0 2.5rem;
+            height: 68px;
+            background: rgba(250,250,247,.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(229,231,235,.7);
+            transition: box-shadow .3s;
+        }
+        .nav.scrolled { box-shadow: var(--shadow-sm); }
+        .nav-logo {
+            display: flex; align-items: center; gap: .65rem;
+            font-family: 'Fraunces', serif; font-weight: 800;
+            font-size: 1.2rem; color: var(--ink); text-decoration: none;
+        }
+        .nav-logo svg { width: 34px; height: 34px; }
+        .nav-links { display: flex; gap: .15rem; margin-left: 2.5rem; }
+        .nav-links a {
+            padding: .45rem .9rem; border-radius: 8px;
+            font-size: .88rem; font-weight: 500; color: var(--ink-2);
+            text-decoration: none; transition: .18s;
+        }
+        .nav-links a:hover { background: var(--blue-lt); color: var(--blue); }
+        .nav-cta { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+
+        .btn-ghost {
+            padding: .5rem 1.1rem; border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border); background: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem; font-weight: 600; color: var(--ink-2);
+            cursor: pointer; transition: .18s; text-decoration: none;
+            display: inline-flex; align-items: center;
+        }
+        .btn-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+        .btn-primary {
+            padding: .55rem 1.3rem; border-radius: var(--radius-sm);
+            background: var(--blue); border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem; font-weight: 600; color: #fff;
+            cursor: pointer; transition: .2s; text-decoration: none;
+            display: inline-flex; align-items: center; gap: .4rem;
+            box-shadow: 0 4px 14px rgba(37,99,235,.35);
+        }
+        .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,.42); }
+
+        /* ══════════════════════════════════
+           HERO
+        ══════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 7rem 2rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -120px; left: 50%; transform: translateX(-50%);
+            width: 900px; height: 900px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 50% 40%, #DBEAFE 0%, rgba(239,246,255,.4) 45%, transparent 70%);
+        }
+        .dots {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
+            background-size: 36px 36px;
+            opacity: .45;
+        }
+        .hero-float {
+            position: absolute;
+            background: var(--white); border: 1.5px solid var(--border); border-radius: 14px;
+            padding: .7rem 1.1rem;
+            display: flex; align-items: center; gap: .55rem;
+            box-shadow: var(--shadow-md);
+            font-size: .82rem; font-weight: 600; color: var(--ink-2);
+            animation: float 4s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        .hero-float-1 { top: 22%; left: 7%; animation-delay: 0s; }
+        .hero-float-2 { top: 30%; right: 7%; animation-delay: 1.3s; }
+        .hero-float-3 { bottom: 24%; left: 9%; animation-delay: 2.1s; }
+        .hero-float-4 { bottom: 20%; right: 8%; animation-delay: .7s; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .float-icon { font-size: 1.25rem; }
+
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .35rem 1rem; border-radius: 99px;
+            background: var(--blue-lt); border: 1px solid var(--blue-mid);
+            font-size: .78rem; font-weight: 600; color: var(--blue);
+            margin-bottom: 1.75rem;
+            animation: fadeDown .7s ease both;
+        }
+        .hero-title { font-size: clamp(3rem, 7vw, 5.5rem); margin-bottom: 1.5rem; animation: fadeDown .7s .1s ease both; }
+        .hero-sub { font-size: 1.12rem; font-weight: 400; color: var(--ink-3); line-height: 1.7; max-width: 560px; margin: 0 auto 2.5rem; animation: fadeDown .7s .2s ease both; }
+        .hero-actions { display: flex; align-items: center; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeDown .7s .3s ease both; }
+        .btn-hero {
+            padding: .85rem 2rem; border-radius: var(--radius-md);
+            background: var(--blue); border: none;
+            font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; color: #fff;
+            cursor: pointer; transition: .22s; text-decoration: none;
+            display: inline-flex; align-items: center; gap: .5rem;
+            box-shadow: 0 6px 22px rgba(37,99,235,.38);
+        }
+        .btn-hero:hover { background: #1D4ED8; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,99,235,.45); }
+        .btn-hero-ghost {
+            padding: .85rem 2rem; border-radius: var(--radius-md);
+            border: 2px solid var(--border); background: none;
+            font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; color: var(--ink-2);
+            cursor: pointer; transition: .22s; text-decoration: none;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-hero-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+        .hero-stats { display: flex; align-items: center; gap: 2.5rem; justify-content: center; margin-top: 3.5rem; animation: fadeDown .7s .45s ease both; }
+        .hstat { text-align: center; }
+        .hstat-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 800; color: var(--ink); display: block; }
+        .hstat-label { font-size: .78rem; font-weight: 500; color: var(--ink-3); margin-top: .1rem; }
+        .hstat-div { width: 1px; height: 40px; background: var(--border); }
+
+        /* ══════════════════════════════════
+           FEATURES
+        ══════════════════════════════════ */
+        .features { padding: 7rem 2rem; background: var(--white); position: relative; }
+        .features::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+        .container { max-width: 1120px; margin: 0 auto; }
+        .section-label { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 600; color: var(--blue); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-label::before { content: ''; display: block; width: 20px; height: 2px; background: var(--blue); border-radius: 99px; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .75rem; }
+        .section-sub { font-size: 1.05rem; color: var(--ink-3); font-weight: 400; line-height: 1.65; max-width: 520px; }
+        .features-header { margin-bottom: 4rem; }
+
+        .feat-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto; gap: 1.25rem; }
+        .feat-card { background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 2.25rem; transition: all .25s ease; position: relative; overflow: hidden; }
+        .feat-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(37,99,235,.04), transparent 60%); opacity: 0; transition: opacity .3s; }
+        .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--blue-mid); }
+        .feat-card:hover::after { opacity: 1; }
+        .feat-card-1 { grid-column: span 5; }
+        .feat-card-2 { grid-column: span 7; }
+        .feat-card-3 { grid-column: span 4; }
+        .feat-card-4 { grid-column: span 4; }
+        .feat-card-5 { grid-column: span 4; }
+
+        .feat-icon-wrap { width: 52px; height: 52px; border-radius: 14px; background: var(--blue-lt); border: 1.5px solid var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; transition: transform .2s; }
+        .feat-card:hover .feat-icon-wrap { transform: scale(1.08) rotate(-3deg); }
+        .feat-tag { display: inline-block; padding: .2rem .65rem; border-radius: 99px; font-size: .68rem; font-weight: 700; background: var(--blue-lt); color: var(--blue); border: 1px solid var(--blue-mid); margin-bottom: .85rem; }
+        .feat-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: .6rem; line-height: 1.3; }
+        .feat-desc { font-size: .88rem; color: var(--ink-3); line-height: 1.65; }
+        .feat-visual { margin-top: 1.5rem; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .55rem; }
+        .feat-step { display: flex; align-items: center; gap: .75rem; font-size: .82rem; font-weight: 600; color: var(--ink-2); }
+        .step-dot { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); color: #fff; font-size: .72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .step-dot.done { background: #D1FAE5; color: #059669; }
+        .step-line { width: 2px; height: 14px; background: var(--border); margin-left: 13px; }
+        .feat-stat-row { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+        .feat-stat { flex: 1; min-width: 80px; text-align: center; padding: .75rem; background: var(--white); border-radius: 12px; border: 1px solid var(--border); }
+        .feat-stat-n { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 800; color: var(--blue); display: block; }
+        .feat-stat-l { font-size: .68rem; font-weight: 600; color: var(--ink-3); }
+
+        /* ══════════════════════════════════
+           HOW IT WORKS
+        ══════════════════════════════════ */
+        .how { padding: 6rem 2rem; background: var(--cream); }
+        .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 3.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); box-shadow: var(--shadow-sm); }
+        .how-step { padding: 2.25rem 2rem; border-right: 1px solid var(--border); transition: background .2s; position: relative; }
+        .how-step:last-child { border-right: none; }
+        .how-step:hover { background: var(--blue-lt); }
+        .how-num { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 800; color: var(--blue-mid); line-height: 1; margin-bottom: .75rem; display: block; }
+        .how-title { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: .45rem; }
+        .how-desc { font-size: .83rem; color: var(--ink-3); line-height: 1.6; }
+        .how-arrow { position: absolute; right: -1px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; background: var(--blue-lt); border: 1px solid var(--blue-mid); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--blue); z-index: 1; }
+        .how-step:last-child .how-arrow { display: none; }
+
+        /* ══════════════════════════════════
+           CONTACT
+        ══════════════════════════════════ */
+        .contact { padding: 7rem 2rem; background: var(--white); position: relative; }
+        .contact::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); }
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+        .contact-info { padding-top: .5rem; }
+        .contact-detail { display: flex; align-items: flex-start; gap: .9rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .contact-detail:last-child { border-bottom: none; }
+        .cd-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-lt); border: 1px solid var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .cd-label { font-size: .72rem; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
+        .cd-value { font-size: .9rem; font-weight: 600; color: var(--ink); }
+        .contact-form-wrap { background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); }
+        .form-title { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+        .form-sub { font-size: .85rem; color: var(--ink-3); margin-bottom: 2rem; line-height: 1.5; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.1rem; }
+        .form-label { font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+        .form-input, .form-select, .form-textarea { padding: .7rem 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--ink); transition: border .18s, box-shadow .18s; outline: none; width: 100%; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+        .form-textarea { resize: vertical; min-height: 110px; }
+        .form-select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.5rem; }
+        .btn-submit { width: 100%; padding: .9rem; background: var(--blue); border: none; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 700; color: #fff; cursor: pointer; transition: .22s; margin-top: .5rem; box-shadow: 0 4px 16px rgba(37,99,235,.32); }
+        .btn-submit:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,.4); }
+        .form-success { display: none; text-align: center; padding: 2rem 1rem; }
+        .form-success .s-icon { font-size: 3rem; display: block; margin-bottom: .75rem; }
+        .form-success h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+        .form-success p { font-size: .88rem; color: var(--ink-3); }
+
+        /* ══════════════════════════════════
+           FOOTER
+        ══════════════════════════════════ */
+        .footer { background: var(--ink); color: rgba(255,255,255,.65); padding: 3rem 2rem; text-align: center; }
+        .footer-logo { display: inline-flex; align-items: center; gap: .6rem; font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+        .footer p { font-size: .82rem; line-height: 1.7; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.25rem; }
+        .footer-links a { font-size: .82rem; color: rgba(255,255,255,.5); text-decoration: none; transition: .18s; }
+        .footer-links a:hover { color: #fff; }
+
+        /* ══════════════════════════════════
+           SCROLL ANIMATIONS
+        ══════════════════════════════════ */
+        @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeUp   { from { opacity: 0; transform: translateY(22px);  } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: .1s; }
+        .reveal-delay-2 { transition-delay: .2s; }
+        .reveal-delay-3 { transition-delay: .3s; }
+        .reveal-delay-4 { transition-delay: .4s; }
+
+        @media (max-width: 900px) {
+            .hero-float { display: none; }
+            .feat-card-1, .feat-card-2, .feat-card-3, .feat-card-4, .feat-card-5 { grid-column: span 12; }
+            .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+            .hero-stats { gap: 1.25rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero { padding: 6rem 1.25rem 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+    <div class="load-bg-dots"></div>
+    <div class="load-glow"></div>
+    <div class="load-content">
+        <div class="load-logo-wrap">
+            <div class="load-logo-ring"></div>
+            <div class="load-logo-icon">
+                <svg viewBox="0 0 60 60" fill="none">
+                    <path d="M10 22l20-11 20 11v14l-20 11L10 36V22z" fill="white" opacity=".9"/>
+                    <path d="M30 11v30M10 22l20 11 20-11" stroke="rgba(37,99,235,.4)" stroke-width="1.5"/>
+                </svg>
+            </div>
+        </div>
+        <div class="load-brand">Learning Hub</div>
+        <div class="load-tagline">Learn Smarter, Not Harder</div>
+        <div class="load-bar-wrap">
+            <div class="load-bar-track">
+                <div class="load-bar-fill" id="loadBar"></div>
+            </div>
+            <div class="load-status" id="loadStatus">Initialising…</div>
+        </div>
+        <div class="load-steps">
+            <div class="load-step-dot active" id="dot0"></div>
+            <div class="load-step-dot" id="dot1"></div>
+            <div class="load-step-dot" id="dot2"></div>
+            <div class="load-step-dot" id="dot3"></div>
+            <div class="load-step-dot" id="dot4"></div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="main-site">
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="30" fill="#2563EB"/>
+                <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white"/>
+            </svg>
+            Learning Hub
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how">How It Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-cta">
+            <a href="login.html" class="btn-ghost">Login</a>
+            <a href="login.html" class="btn-primary">Get Started →</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"><div class="dots"></div></div>
+        <div class="hero-float hero-float-1"><span class="float-icon">🎓</span> 4 Academic Years</div>
+        <div class="hero-float hero-float-2"><span class="float-icon">📚</span> 24+ Subjects</div>
+        <div class="hero-float hero-float-3"><span class="float-icon">🎬</span> Video Lectures</div>
+        <div class="hero-float hero-float-4"><span class="float-icon">📄</span> PDF Notes</div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">✨ Smart Learning Platform for Students</div>
+            <h1 class="display hero-title">
+                Learn Smarter,<br/>
+                <span class="display-italic">Not Harder</span>
+            </h1>
+            <p class="hero-sub">
+                Your complete academic companion — structured by year, subject and unit.
+                Watch lectures, download notes and ace your exams, all in one place.
+            </p>
+            <div class="hero-actions">
+                <a href="login.html" class="btn-hero">Start Learning Free →</a>
+                <a href="#features" class="btn-hero-ghost">See Features ↓</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hstat"><span class="hstat-num">24+</span><span class="hstat-label">Subjects</span></div>
+                <div class="hstat-div"></div>
+                <div class="hstat"><span class="hstat-num">100+</span><span class="hstat-label">Video Lectures</span></div>
+                <div class="hstat-div"></div>
+                <div class="hstat"><span class="hstat-num">4</span><span class="hstat-label">Academic Years</span></div>
+                <div class="hstat-div"></div>
+                <div class="hstat"><span class="hstat-num">Free</span><span class="hstat-label">Always</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-header reveal">
+                <div class="section-label">Features</div>
+                <h2 class="display section-title">Everything you need<br/><span class="display-italic">to excel</span></h2>
+                <p class="section-sub">Built specifically for B.Sc Computer Science students — every resource, every subject, perfectly organised.</p>
+            </div>
+            <div class="feat-grid">
+                <div class="feat-card feat-card-1 reveal reveal-delay-1">
+                    <div class="feat-icon-wrap">🗺️</div>
+                    <div class="feat-tag">Structured Path</div>
+                    <div class="feat-title">Step-by-Step Learning Flow</div>
+                    <div class="feat-desc">Navigate from Year → Subject → Unit → Content. No confusion, just clear progress every step of the way.</div>
+                    <div class="feat-visual">
+                        <div class="feat-step"><div class="step-dot done">✓</div>Select Your Year</div>
+                        <div class="step-line"></div>
+                        <div class="feat-step"><div class="step-dot done">✓</div>Pick a Subject</div>
+                        <div class="step-line"></div>
+                        <div class="feat-step"><div class="step-dot">3</div>Choose a Unit</div>
+                        <div class="step-line"></div>
+                        <div class="feat-step"><div class="step-dot" style="background:var(--blue-mid);color:var(--blue)">4</div>Start Learning</div>
+                    </div>
+                </div>
+                <div class="feat-card feat-card-2 reveal reveal-delay-2">
+                    <div class="feat-icon-wrap">📊</div>
+                    <div class="feat-tag">Your Dashboard</div>
+                    <div class="feat-title">Everything at a Glance</div>
+                    <div class="feat-desc">Your personal dashboard shows attendance, notes count, recent activity and quick subject access — all beautifully presented.</div>
+                    <div class="feat-stat-row">
+                        <div class="feat-stat"><span class="feat-stat-n">87%</span><span class="feat-stat-l">Attendance</span></div>
+                        <div class="feat-stat"><span class="feat-stat-n">48</span><span class="feat-stat-l">Notes Saved</span></div>
+                        <div class="feat-stat"><span class="feat-stat-n">12</span><span class="feat-stat-l">Subjects</span></div>
+                        <div class="feat-stat"><span class="feat-stat-n">4★</span><span class="feat-stat-l">Avg. Score</span></div>
+                    </div>
+                </div>
+                <div class="feat-card feat-card-3 reveal reveal-delay-1">
+                    <div class="feat-icon-wrap">🎬</div>
+                    <div class="feat-tag">Video Lectures</div>
+                    <div class="feat-title">Watch & Learn</div>
+                    <div class="feat-desc">Curated YouTube lectures for every unit, embedded directly — no jumping between tabs.</div>
+                </div>
+                <div class="feat-card feat-card-4 reveal reveal-delay-2">
+                    <div class="feat-icon-wrap">📄</div>
+                    <div class="feat-tag">PDF Notes</div>
+                    <div class="feat-title">Download & Study</div>
+                    <div class="feat-desc">Unit notes, reference sheets and previous year question papers — all downloadable in one click.</div>
+                </div>
+                <div class="feat-card feat-card-5 reveal reveal-delay-3">
+                    <div class="feat-icon-wrap">🔗</div>
+                    <div class="feat-tag">Resources</div>
+                    <div class="feat-title">Curated Links</div>
+                    <div class="feat-desc">Khan Academy, Coursera, MDN, 3Blue1Brown and more — handpicked for each subject.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label">How It Works</div>
+                <h2 class="display section-title">Four steps to<br/><span class="display-italic">mastery</span></h2>
+            </div>
+            <div class="how-grid reveal reveal-delay-1">
+                <div class="how-step">
+                    <span class="how-num">01</span>
+                    <div class="how-title">Select Your Year</div>
+                    <div class="how-desc">Choose from Year 1 to Year 4 using the simple dropdown on your dashboard.</div>
+                    <div class="how-arrow">›</div>
+                </div>
+                <div class="how-step">
+                    <span class="how-num">02</span>
+                    <div class="how-title">Pick a Subject</div>
+                    <div class="how-desc">Browse beautifully organised subject cards filtered for your selected year.</div>
+                    <div class="how-arrow">›</div>
+                </div>
+                <div class="how-step">
+                    <span class="how-num">03</span>
+                    <div class="how-title">Open a Unit</div>
+                    <div class="how-desc">Each subject contains structured units with topics clearly listed up front.</div>
+                    <div class="how-arrow">›</div>
+                </div>
+                <div class="how-step">
+                    <span class="how-num">04</span>
+                    <div class="how-title">Learn & Download</div>
+                    <div class="how-desc">Watch the lecture, download notes and question papers — all in one screen.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info reveal">
+                    <div class="section-label">Get In Touch</div>
+                    <h2 class="display section-title">Have a question<br/><span class="display-italic">or suggestion?</span></h2>
+                    <p class="section-sub" style="margin-bottom:2.5rem">We'd love to hear from you. Fill in the form and our team will get back to you within 24 hours.</p>
+                    <div class="contact-detail">
+                        <div class="cd-icon">📧</div>
+                        <div><div class="cd-label">Email</div><div class="cd-value">support@learninghub.edu</div></div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="cd-icon">📍</div>
+                        <div><div class="cd-label">Location</div><div class="cd-value">Chennai, Tamil Nadu, India</div></div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="cd-icon">⏰</div>
+                        <div><div class="cd-label">Response Time</div><div class="cd-value">Within 24 hours</div></div>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="contact-form-wrap">
+                        <div id="formContent">
+                            <div class="form-title">Send us a message</div>
+                            <div class="form-sub">Tell us your query, feedback or feature request. We read every message.</div>
+                            <div class="form-row">
+                                <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Alex"/></div>
+                                <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Smith"/></div>
+                            </div>
+                            <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="alex@example.com"/></div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <select class="form-select">
+                                    <option value="" disabled selected>— Select a topic —</option>
+                                    <option>General Inquiry</option>
+                                    <option>Feature Request</option>
+                                    <option>Bug Report</option>
+                                    <option>Content Feedback</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Write your message here…"></textarea></div>
+                            <button class="btn-submit" onclick="submitForm()">Send Message →</button>
+                        </div>
+                        <div class="form-success" id="formSuccess">
+                            <span class="s-icon">🎉</span>
+                            <h3>Message Sent!</h3>
+                            <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <svg viewBox="0 0 60 60" fill="none" width="28" height="28">
+                <circle cx="30" cy="30" r="30" fill="#2563EB"/>
+                <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white"/>
+            </svg>
+            Learning Hub
+        </div>
+        <p>Your complete academic companion for B.Sc Computer Science</p>
+        <div class="footer-links">
+            <a href="login.html">Login</a>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="learn.html">Learn</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p style="margin-top:1.5rem; font-size:.75rem; opacity:.4">© 2025 Learning Hub. Built with ❤️ for students.</p>
+    </footer>
+
+</div><!-- /main-site -->
+
+<script>
+    /* LOADING SCREEN */
+    const steps = [
+        { pct: 15,  label: 'Initialising…',        dot: 0 },
+        { pct: 35,  label: 'Loading resources…',    dot: 1 },
+        { pct: 55,  label: 'Preparing subjects…',   dot: 2 },
+        { pct: 75,  label: 'Setting up dashboard…', dot: 3 },
+        { pct: 100, label: 'Ready!',                dot: 4 },
+    ];
+    const bar    = document.getElementById('loadBar');
+    const status = document.getElementById('loadStatus');
+
+    function setStep(i) {
+        const s = steps[i];
+        bar.style.width = s.pct + '%';
+        status.textContent = s.label;
+        for (let d = 0; d <= 4; d++) {
+            const dot = document.getElementById('dot' + d);
+            dot.classList.remove('active', 'done');
+            if (d < s.dot)       dot.classList.add('done');
+            else if (d === s.dot) dot.classList.add('active');
+        }
+    }
+
+    setStep(0);
+    const delays = [0, 500, 1100, 1750, 2400];
+    steps.forEach((_, i) => { setTimeout(() => setStep(i), delays[i]); });
+
+    setTimeout(() => {
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('main-site').classList.add('visible');
+        setTimeout(initReveal, 300);
+    }, 3000);
+
+    /* NAV SCROLL */
+    window.addEventListener('scroll', () => {
+        document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* SCROLL REVEAL */
+    function initReveal() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* CONTACT FORM */
+    function submitForm() {
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+    }
+</script>
+</body>
+</html>

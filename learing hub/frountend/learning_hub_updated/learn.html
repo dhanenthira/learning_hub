@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Hub – Learn</title>
+    <meta name="description" content="Select a subject and start learning" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+         <link rel="shortcut icon" href="logo/logo.jpeg" type="image/x-icon">
+    <style>
+        :root {
+            --accent: #3B82F6;
+            --accent-dark: #1D4ED8;
+            --accent-light: #EFF6FF;
+            --surface: #ffffff;
+            --bg: #F1F5F9;
+            --border: #E2E8F0;
+            --text: #0F172A;
+            --muted: #64748B;
+            --radius: 14px;
+            --shadow: 0 2px 16px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── TOP NAV ── */
+        .lnav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 1.5rem;
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        }
+
+        .lnav-brand {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .lnav-brand svg { width: 32px; height: 32px; }
+
+        .lnav-back {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-light);
+            border: none;
+            border-radius: 8px;
+            padding: .45rem .9rem;
+            cursor: pointer;
+            transition: .2s;
+            text-decoration: none;
+        }
+
+        .lnav-back:hover { background: #DBEAFE; }
+
+        /* ── STEP PROGRESS BAR ── */
+        .steps-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            padding: .75rem 1.5rem;
+            gap: .5rem;
+            overflow-x: auto;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .4rem .9rem;
+            border-radius: 99px;
+            font-size: .78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .2s;
+            background: var(--bg);
+            color: var(--muted);
+            border: 1.5px solid var(--border);
+        }
+
+        .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .step-pill.done { background: #D1FAE5; color: #059669; border-color: #A7F3D0; }
+        .step-arrow { color: var(--border); font-size: .9rem; }
+
+        /* ── BREADCRUMB ── */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: 1rem 1.5rem .5rem;
+            font-size: .8rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb span { color: var(--text); font-weight: 600; }
+        .breadcrumb-sep { color: var(--border); }
+
+        /* ── LAYOUT ── */
+        .learn-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ── YEAR FILTER TABS ── */
+        .year-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .year-filter-label {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-right: .25rem;
+        }
+
+        .yfil-btn {
+            padding: .4rem 1rem;
+            border-radius: 99px;
+            font-size: .78rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            transition: .18s;
+        }
+
+        .yfil-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+        .yfil-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        /* ── SECTION HEADING ── */
+        .section-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        /* ── SUBJECT CARDS ── */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .subj-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .22s ease;
+            box-shadow: var(--shadow);
+            animation: fadeUp .3s ease both;
+        }
+
+        .subj-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0,0,0,.1);
+            border-color: var(--accent);
+        }
+
+        .subj-header {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .subj-body { padding: .9rem 1rem 1.1rem; }
+        .subj-name { font-size: .9rem; font-weight: 700; color: var(--text); }
+        .subj-meta { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+        .subj-units {
+            margin-top: .65rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ── UNIT LIST ── */
+        .units-list { display: flex; flex-direction: column; gap: .75rem; }
+
+        .unit-item {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: all .2s ease;
+            box-shadow: 0 1px 6px rgba(0,0,0,.05);
+            animation: fadeUp .25s ease both;
+        }
+
+        .unit-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 18px rgba(59,130,246,.12);
+            transform: translateX(4px);
+        }
+
+        .unit-num {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .unit-info { flex: 1; }
+        .unit-title { font-size: .9rem; font-weight: 700; color: var(--text); }
+        .unit-desc { font-size: .76rem; color: var(--muted); margin-top: .15rem; }
+        .unit-topics { font-size: .72rem; color: var(--accent); font-weight: 600; margin-top: .3rem; }
+        .unit-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; transition: .2s; }
+        .unit-item:hover .unit-arrow { color: var(--accent); transform: translateX(3px); }
+
+        /* ── SUBJECT HEADER (on unit view) ── */
+        .subj-banner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .subj-banner-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .subj-banner-name { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+        .subj-banner-meta { font-size: .8rem; color: var(--muted); margin-top: .15rem; }
+
+        /* ── LEARNING CONTENT ── */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.5rem;
+        }
+
+        @media(max-width: 900px) { .content-layout { grid-template-columns: 1fr; } }
+
+        .video-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .video-wrap { position: relative; padding-bottom: 56.25%; background: #0F172A; }
+        .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+        .video-info { padding: 1.25rem; }
+        .video-title { font-size: 1.1rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+        .video-meta { display: flex; gap: .75rem; margin-top: .5rem; flex-wrap: wrap; }
+
+        .vmeta-chip {
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+            font-size: .75rem;
+            font-weight: 600;
+            padding: .25rem .65rem;
+            border-radius: 99px;
+            background: var(--bg);
+            color: var(--muted);
+        }
+
+        .unit-details { padding: 1.25rem; border-top: 1px solid var(--border); }
+        .ud-title { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .75rem; }
+        .ud-topics { display: flex; flex-direction: column; gap: .4rem; }
+
+        .ud-topic {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .83rem;
+            color: var(--muted);
+            padding: .5rem .7rem;
+            border-radius: 8px;
+            background: var(--bg);
+        }
+
+        .ud-topic-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+        /* ── SIDEBAR RESOURCES ── */
+        .resources-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+        .res-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1.5px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .res-card-header {
+            padding: .85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .res-card-header h4 { font-size: .85rem; font-weight: 700; color: var(--text); }
+        .res-card-icon { font-size: 1.1rem; }
+        .res-list { padding: .6rem; display: flex; flex-direction: column; gap: .4rem; }
+
+        .res-item {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .65rem .75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: .18s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .res-item:hover { background: var(--accent-light); border-color: #BFDBFE; }
+        .res-item-icon { font-size: 1.1rem; flex-shrink: 0; }
+        .res-item-text { flex: 1; }
+        .res-item-name { font-size: .8rem; font-weight: 600; color: var(--text); }
+        .res-item-size { font-size: .7rem; color: var(--muted); }
+
+        .res-item-dl {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: .2rem .55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+        }
+
+        .res-item-dl:hover { background: #BFDBFE; }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            background: #0F172A;
+            color: #fff;
+            padding: .75rem 1.25rem;
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0,0,0,.25);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all .3s ease;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            pointer-events: none;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ── BACK BUTTON ── */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: .45rem .9rem;
+            cursor: pointer;
+            transition: .18s;
+            margin-bottom: 1.1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-back:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 600px) {
+            .learn-wrap { padding: 1rem; }
+            .year-filter-bar { gap: .35rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP NAV -->
+    <nav class="lnav">
+        <div class="lnav-brand">
+            <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="30" fill="#3B82F6"/>
+                <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white"/>
+            </svg>
+            Learning Hub
+        </div>
+        <a class="lnav-back" href="student-dashboard.html">← Dashboard</a>
+    </nav>
+
+    <!-- STEP PROGRESS BAR (2 steps now: Subject → Unit → Learn) -->
+    <div class="steps-bar" id="stepsBar">
+        <div class="step-pill active" id="pill-subject"> Subject</div>
+        <span class="step-arrow">›</span>
+        <div class="step-pill" id="pill-unit">Unit</div>
+        <span class="step-arrow">›</span>
+        <div class="step-pill" id="pill-content">Learn</div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" id="breadcrumb">
+        <span>Subjects</span>
+    </div>
+
+    <!-- MAIN -->
+    <div class="learn-wrap">
+
+        <!-- ══ VIEW 1: SUBJECTS ══ -->
+        <div id="view-subject">
+            <div class="section-heading">All Subjects</div>
+            <div class="subject-grid" id="subjectGrid"></div>
+        </div>
+
+        <!-- ══ VIEW 2: UNITS ══ -->
+        <div id="view-unit" style="display:none">
+            <button class="btn-back" onclick="goToSubject()">← Back to Subjects</button>
+            <div class="subj-banner" id="subjBanner"></div>
+            <div class="section-heading">Notes</div>
+            <div class="units-list" id="unitsList"></div>
+        </div>
+
+        <!-- ══ VIEW 3: LEARNING CONTENT ══ -->
+        <div id="view-content" style="display:none">
+            <button class="btn-back" onclick="goToUnit()">← Back to Notes</button>
+            <div class="content-layout">
+                <div class="video-section" id="videoSection">
+                    <div class="video-wrap">
+                        <iframe id="lectureVideo" src="" allowfullscreen
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title" id="videoTitle"></div>
+                        <div class="video-meta" id="videoMeta"></div>
+                    </div>
+                    <div class="unit-details">
+                        <div class="ud-title">Description</div>
+                        <div class="ud-topics" id="udTopics"></div>
+                    </div>
+                </div>
+                <div class="resources-sidebar">
+                    <div class="res-card">
+                        <div class="res-card-header"><h4>Downloadable Notes (PDF)</h4></div>
+                        <div class="res-list" id="notesList"></div>
+                    </div>
+                    <div class="res-card">
+                        <div class="res-card-header"><h4>Previous Year Question Papers</h4></div>
+                        <div class="res-list" id="pyqList"></div>
+                    </div>
+                    <div class="res-card">
+                        <div class="res-card-header"><h4>Extra Resources</h4></div>
+                        <div class="res-list" id="extraList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">Download started!</div>
+
+    <script src="js/learn.js"></script>
+</body>
+</html>

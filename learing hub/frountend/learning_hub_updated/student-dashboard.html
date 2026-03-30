@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Hub – Student Dashboard</title>
+    <meta name="description" content="Student dashboard with subjects, notes and reference links on Learning Hub." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+     <link rel="shortcut icon" href="logo/logo.jpeg" type="image/x-icon">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon-sm">
+                <svg viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="30" fill="#3B82F6" />
+                    <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white" />
+                </svg>
+            </div>
+            <span>Learning Hub</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="student-dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="learn.html" class="nav-link">Notes</a>
+            <!-- <a href="learn.html" class="nav-link"> Learn</a> -->
+            <!-- <a href="#refs" class="nav-link">References</a> -->
+        </div>
+        <div class="nav-right">
+            <div class="nav-avatar" id="navAvatar">
+                <img src="https://api.dicebear.com/7.x/initials/svg?seed=Alex+Smith&backgroundColor=3B82F6&textColor=ffffff"
+                    alt="Student Avatar" />
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <div class="profile-avatar-lg">
+                    <img src="https://api.dicebear.com/7.x/initials/svg?seed=Alex+Smith&backgroundColor=3B82F6&textColor=ffffff"
+                        alt="Profile" />
+                </div>
+                <div class="profile-info">
+                    <h3>Alex Smith</h3>
+                    <p class="profile-course">B.Sc Computer Science</p>
+                    <span class="profile-badge">Year 2 · Semester 4</span>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">0</span>
+                        <span class="stat-label">Subjects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">0</span>
+                        <span class="stat-label">Notes</span>
+                    </div>
+                    
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" class="sidebar-link active"> Dashboard</a>
+            
+                <a href="learn.html" class="sidebar-link"> Learn</a>
+                
+                
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-bar-wrap">
+                    
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Search subjects, notes, or topics…" oninput="filterSubjects()" />
+                    <button class="search-clear" onclick="clearSearch()" id="clearBtn" style="display:none;">✕</button>
+                </div>
+                <div class="search-filters">
+                    <button class="filter-btn active" onclick="setFilter('all',this)">All Subjects</button>
+                    <button class="filter-btn" onclick="setFilter('Mathematics',this)">Mathematics</button>
+                    <button class="filter-btn" onclick="setFilter('Computer Science',this)">Computer Science</button>
+                    <button class="filter-btn" onclick="setFilter('Physics',this)">Physics</button>
+                    <button class="filter-btn" onclick="setFilter('Chemistry',this)">Chemistry</button>
+                    <button class="filter-btn" onclick="setFilter('English',this)">English</button>
+                </div>
+            </div>
+
+            <!-- Quick Access Banner -->
+            <!-- <div
+                style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);border-radius:16px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                <div>
+                    <div style="color:rgba(255,255,255,.8);font-size:.8rem;font-weight:600;margin-bottom:.2rem;">NEW
+                        FEATURE</div>
+                    <div style="color:#fff;font-size:1.05rem;font-weight:800;">🎓 Smart Learning Dashboard</div>
+                    <div style="color:rgba(255,255,255,.75);font-size:.82rem;margin-top:.2rem;">Year → Subject → Unit →
+                        Video + Notes + PYQs</div>
+                </div>
+                <a href="learn.html"
+                    style="background:#fff;color:#2563EB;padding:.6rem 1.25rem;border-radius:10px;font-size:.85rem;font-weight:700;white-space:nowrap;text-decoration:none;transition:.2s;"
+                    onmouseover="this.style.background='#EFF6FF'" onmouseout="this.style.background='#fff'">
+                    Start Learning →
+                </a>
+            </div> -->
+
+            <!-- Subject Cards -->
+            <section id="subjects">
+                <div class="section-header">
+                    <h2 class="section-title">All Subjects</h2>
+                    <span class="section-badge" id="subjectCount">0 subjects</span>
+                </div>
+                <div class="subjects-grid" id="subjectsGrid">
+                    <!-- Cards generated by JS -->
+                </div>
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <button class="page-btn" onclick="prevPage()" id="prevBtn" disabled>← Previous</button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <button class="page-btn" onclick="nextPage()" id="nextBtn">Next →</button>
+                </div>
+            </section>
+
+
+
+            <!-- Recent Notes from Teacher -->
+            <section id="recentNotes" style="margin-top: 2rem;">
+                <div class="section-header">
+                    <h2 class="section-title">Notes from Teacher</h2>
+                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                        <button id="notesFilterLabel" onclick="clearNoteFilter()"
+                            style="display:none; background:#3B82F6; color:#fff; border:none; border-radius:20px; padding:0.3rem 0.85rem; font-size:0.78rem; font-weight:600; cursor:pointer;"></button>
+                        <span class="section-badge" id="notesBadge">Live Session</span>
+                    </div>
+                </div>
+                <div id="notesGrid" class="student-notes-grid">
+                    <!-- Populated by student.js -->
+                </div>
+            </section>
+
+            <script src="js/student.js"></script>
+</body>
+
+</html>

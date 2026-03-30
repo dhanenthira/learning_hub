@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Hub – Login</title>
+    <meta name="description" content="Login to Learning Hub as a Student, Teacher, or Admin." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+     <link rel="shortcut icon" href="logo/logo.jpeg" type="image/x-icon">
+</head>
+
+<body class="login-page">
+
+    <div class="login-split">
+        <!-- Left Panel -->
+        <div class="login-left">
+            <div class="login-brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="30" fill="white" opacity="0.2" />
+                        <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white" opacity="0.9" />
+                        <path d="M22 32v8l8 4 8-4v-8" stroke="white" stroke-width="1.5" fill="none" opacity="0.7" />
+                    </svg>
+                </div>
+                <h1>Learning Hub</h1>
+            </div>
+            <div class="login-left-content">
+                <h2>Welcome back!</h2>
+                <p>Access curated courses, notes, and resources tailored for your learning journey.</p>
+                <ul class="login-features">
+                    <li> 500+ Course Materials</li>
+                    <li> Personalized Dashboard</li>
+                    <li>Downloadable Notes</li>
+                    <li> Track Your Progress</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="login-right">
+            <div class="login-card">
+                <h2 class="login-card-title">Sign In</h2>
+                <p class="login-card-sub">Choose your role to continue</p>
+
+                <!-- Role Tabs -->
+                <div class="role-tabs" id="roleTabs">
+                    <button class="role-tab active" data-role="student" id="tabStudent">
+                        Student
+                    </button>
+                    <button class="role-tab" data-role="teacher" id="tabTeacher">
+                        Teacher
+                    </button>
+                    <button class="role-tab" data-role="admin" id="tabAdmin">
+                         Admin
+                    </button>
+
+                </div>
+
+                <!-- Login Forms -->
+                <form class="login-form active" id="formStudent" novalidate>
+                    <div class="form-group">
+                        <label for="studentUser">Username</label>
+                        <input type="text" id="studentUser" placeholder="Enter your username" />
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPass">Password</label>
+                        <input type="password" id="studentPass" placeholder="Enter your password" />
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label"><input type="checkbox" checked /> Remember me</label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="button" class="btn-login" onclick="login('student')">Sign In as Student</button>
+                    <p class="login-hint">Use credentials provided by your Admin.</p>
+                </form>
+
+                <form class="login-form" id="formTeacher" novalidate>
+                    <div class="form-group">
+                        <label for="teacherUser">Username</label>
+                        <input type="text" id="teacherUser" placeholder="Enter your username" />
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherPass">Password</label>
+                        <input type="password" id="teacherPass" placeholder="Enter your password" />
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label"><input type="checkbox" checked /> Remember me</label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="button" class="btn-login" onclick="login('teacher')">Sign In as Teacher</button>
+                    <p class="login-hint">Use credentials provided by your Admin.</p>
+                </form>
+
+                <form class="login-form" id="formAdmin" novalidate>
+                    <div class="form-group">
+                        <label for="adminUser">Username</label>
+                        <input type="text" id="adminUser" placeholder="Enter your username" value="admin" />
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPass">Password</label>
+                        <input type="password" id="adminPass" placeholder="Enter your password" value="admin123" />
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label"><input type="checkbox" checked /> Remember me</label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="button" class="btn-login" onclick="login('admin')">Sign In as Admin</button>
+                    <p class="login-hint">Demo: username <strong>admin</strong> / password <strong>admin123</strong></p>
+                </form>
+
+
+                <div class="login-error" id="loginError" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>

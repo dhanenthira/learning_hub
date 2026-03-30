@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Hub – Teacher Dashboard</title>
+    <meta name="description" content="Teacher dashboard to upload, edit and manage notes on Learning Hub." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="shortcut icon" href="logo/logo.jpeg" type="image/x-icon">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon-sm">
+                <svg viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="30" fill="#3B82F6" />
+                    <path d="M15 22l15-8 15 8v10l-15 8-15-8V22z" fill="white" />
+                </svg>
+            </div>
+            <span>Learning Hub</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="teacher-dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="#upload" class="nav-link">Upload Notes</a>
+            <a href="#manage" class="nav-link">Manage Content</a>
+        </div>
+        <div class="nav-right">
+            <div class="nav-avatar">
+                <img src="https://api.dicebear.com/7.x/initials/svg?seed=Dr+Sarah&backgroundColor=7C3AED&textColor=ffffff"
+                    alt="Teacher" />
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+            <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-profile">
+                <div class="profile-avatar-lg">
+                    <img src="https://api.dicebear.com/7.x/initials/svg?seed=Dr+Sarah&backgroundColor=7C3AED&textColor=ffffff"
+                        alt="Teacher Profile" />
+                </div>
+                <div class="profile-info">
+                    <h3>Dr. Sarah Johnson</h3>
+                    <p class="profile-course">Mathematics Department</p>
+                    <span class="profile-badge teacher-badge">Teacher</span>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-num" id="totalNotesCount">0</span>
+                        <span class="stat-label">Notes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">5</span>
+                        <span class="stat-label">Subjects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">126</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="teacher-dashboard.html" class="sidebar-link active">Dashboard</a>
+                <a href="#upload" class="sidebar-link">Upload Notes</a>
+                <a href="#manage" class="sidebar-link">Manage Content</a>
+                <a href="#" class="sidebar-link">My Students</a>
+                <a href="#" class="sidebar-link">Analytics</a>
+                <a href="#" class="sidebar-link">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stats-card blue">
+                    <div class="stats-data">
+                        <span class="stats-num" id="uploadedCount">0</span>
+                        <span class="stats-label">Uploaded Notes</span>
+                    </div>
+                </div>
+                <div class="stats-card purple">
+                    <div class="stats-data">
+                        <span class="stats-num">284</span>
+                        <span class="stats-label">Total Views</span>
+                    </div>
+                </div>
+                <div class="stats-card green">
+                    <div class="stats-data">
+                        <span class="stats-num">143</span>
+                        <span class="stats-label">Downloads</span>
+                    </div>
+                </div>
+                <div class="stats-card orange">
+                    <div class="stats-data">
+                        <span class="stats-num">126</span>
+                        <span class="stats-label">Students</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <section id="upload">
+                <div class="section-header">
+                    <h2 class="section-title">Upload Notes</h2>
+                </div>
+                <div class="upload-card">
+                    <form id="uploadForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="noteTitle">Note Title *</label>
+                                <input type="text" id="noteTitle" placeholder="e.g. Calculus – Chapter 3: Derivatives"
+                                    required />
+                            </div>
+                            <div class="form-group">
+                                <label for="noteSubject">Subject *</label>
+                                <select id="noteSubject" required>
+                                    <option value="">Select subject…</option>
+                                    <option>Mathematics</option>
+                                    <option>Physics</option>
+                                    <option>Computer Science</option>
+                                    <option>Chemistry</option>
+                                    <option>English</option>
+                                    <option>Biology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="noteDesc">Description</label>
+                                <textarea id="noteDesc" placeholder="Brief description of the note content…"
+                                    rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="noteYoutube">YouTube Link (optional)</label>
+                                <input type="url" id="noteYoutube" placeholder="https://www.youtube.com/watch?v=..." />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="noteFile">Upload File (optional)</label>
+                                <div class="file-drop-zone" id="fileDropZone">
+                                    <p>Drag & drop or <label for="fileInput" class="file-browse">browse file</label></p>
+                                    <span class="file-types">PDF, DOC, DOCX, PPT (max 20MB)</span>
+                                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx"
+                                        style="display:none;" onchange="handleFile(this)" />
+                                </div>
+                                <div id="filePreview" class="file-preview" style="display:none;"></div>
+                            </div>
+                        </div>
+                        <div class="form-actions" style="margin-top: 20px; text-align: right;">
+                            <button type="button" class="btn-secondary" onclick="resetUploadForm()">Cancel</button>
+                            <button type="button" class="btn-primary" onclick="uploadNote()">Upload Note</button>
+                        </div>
+                    </form>
+                    <div id="uploadSuccess" class="upload-success"
+                        style="display:none;">
+                        ✅ Note uploaded successfully! Students can now view it in their dashboard.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Notes -->
+            <section id="manage">
+                <div class="section-header">
+                    <h2 class="section-title"> Manage Notes</h2>
+                    <div class="manage-search">
+                        <input type="text" id="manageSearch" placeholder="Search notes…"
+                            oninput="filterTeacherNotes()" />
+                    </div>
+                </div>
+                <div class="teacher-notes-list" id="teacherNotesList">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal" style="display:none;" onclick="closeEditModal(event)">
+        <div class="modal-card edit-modal-card">
+            <div class="modal-header">
+                <h3>Edit Note</h3>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Note Title</label>
+                    <input type="text" id="editTitle" />
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="editSubject">
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Computer Science</option>
+                        <option>Chemistry</option>
+                        <option>English</option>
+                        <option>Biology</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="editDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>YouTube Link</label>
+                    <input type="url" id="editYoutube" placeholder="https://www.youtube.com/watch?v=..." />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveEdit()"> Save Changes</button>
+                <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="deleteModal" style="display:none;" onclick="closeDeleteModal(event)">
+        <div class="modal-card confirm-modal">
+            <div class="confirm-modal-inner">
+                <div class="confirm-icon">🗑️</div>
+                <h3>Delete Note</h3>
+                <p>Are you sure you want to delete <strong id="deleteNoteName"></strong>?<br>This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/teacher.js"></script>
+</body>
+
+</html>
